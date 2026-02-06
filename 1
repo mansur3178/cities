@@ -1,0 +1,22 @@
+import telebot
+from random import choice, shuffle
+from telebot import TeleBot, types
+TOKEN = ''
+bot = telebot.TeleBot(TOKEN)
+
+game = False
+used_words = []
+letter = ''
+
+
+with open('cities.txt', 'r', encoding='utf-8') as f:
+    cities = [word.strip().lower() for word in f.readlines()]
+    shuffle(cities)
+
+
+def select_letter(text):
+    i = 1
+    while text[-1*i] in ('ь', "ъ", "ы", "й"):
+        i += 1
+
+    return text[-1*i]
